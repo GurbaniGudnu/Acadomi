@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Acadomi</title>
+    <link rel="icon" type="image/x-icon" href="/images/Logo1.png">
+    <link rel="stylesheet" href="/stylesheets/styleclass.css"> 
+</head>
+<body>
+   <nav class="navbar">
+    <div class="left-section">
+        <div class="logo">
+           <a href="/home"><img src="/images/Logo1.png" class="logoimg"></a>
+            <span>Acadomi</span>
+        </div>
+
+        <ul class="nav-links">
+            <li><a href="/about"><i class="fas fa-circle-info"></i> About Us</a></li>
+        </ul>
+    </div>
+    <div class="right-section">
+        <a href="/logout" class="logout-btn" style="text-decoration: none;color: white;">Logout</a>
+    </div>
+
+</nav>
+
+    <section class="classrooms-header">
+        <h1>My <span>Classrooms</span></h1>
+   </section>
+
+<!-- CREATE CLASSROOM FORM -->
+<section class="create-classroom">
+    <form action="/teacher/classroom" method="POST" class="event-form">
+
+    <div class="form-group floating">
+        <input type="text" name="subject" placeholder=" " required>
+        <label>Subject</label>
+    </div>
+
+    <div class="form-group floating">
+        <input type="text" name="category" placeholder=" " required>
+        <label>Category</label>
+    </div>
+
+    <button type="submit" class="btn primary">Create Classroom</button>
+</form>
+
+</section>
+
+
+
+
+    <!-- <div class="container1">
+    <div class="card">
+        <div class="card-top">
+            <h2>Grade 10-A</h2>
+            <span class="icon">📚</span>
+        </div>
+
+        <p class="teacher">Dr. Sarah Mitchell</p>
+        <span class="badge">Mathematics</span>
+
+        <div class="stats">
+            <div class="stat-item">
+                <h3>32</h3>
+                <p>Students</p>
+            </div>
+            <div class="stat-item">
+                <h3>94%</h3>
+                <p>Attendance</p>
+            </div>
+            <div class="stat-item">
+                <h3>Quiz</h3>
+                <p>Tomorrow</p>
+            </div>
+        </div>
+
+        <div class="card-actions">
+            <button class="btn primary">View Classroom</button>
+            <button class="btn">Attendance</button>
+        </div>
+    </div>
+    <div class="card">
+        <div class="card-top">
+            <h2>Grade 10-B</h2>
+            <span class="icon">🔬</span>
+        </div>
+
+        <p class="teacher">Prof. James Wilson</p>
+        <span class="badge">Science</span>
+
+        <div class="stats">
+            <div class="stat-item">
+                <h3>28</h3>
+                <p>Students</p>
+            </div>
+            <div class="stat-item">
+                <h3>91%</h3>
+                <p>Attendance</p>
+            </div>
+            <div class="stat-item">
+                <h3>Lab</h3>
+                <p>Session</p>
+            </div>
+        </div>
+
+        <div class="card-actions">
+            <button class="btn primary">View Classroom</button>
+            <button class="btn">Attendance</button>
+        </div>
+    </div>
+    <div class="card">
+        <div class="card-top">
+            <h2>Grade 11-A</h2>
+            <span class="icon">📘</span>
+        </div>
+
+        <p class="teacher">Ms. Emily Brown</p>
+        <span class="badge">English</span>
+
+        <div class="stats">
+            <div class="stat-item">
+                <h3>30</h3>
+                <p>Students</p>
+            </div>
+            <div class="stat-item">
+                <h3>96%</h3>
+                <p>Attendance</p>
+            </div>
+            <div class="stat-item">
+                <h3>Essay</h3>
+                <p>Due</p>
+            </div>
+        </div>
+
+        <div class="card-actions">
+            <button class="btn primary">View Classroom</button>
+            <button class="btn">Attendance</button>
+        </div>
+    </div>
+    <div class="card">
+        <div class="card-top">
+            <h2>Grade 11-B</h2>
+            <span class="icon">🌍</span>
+        </div>
+
+        <p class="teacher">Mr. Robert Clark</p>
+        <span class="badge">Geography</span>
+
+        <div class="stats">
+            <div class="stat-item">
+                <h3>26</h3>
+                <p>Students</p>
+            </div>
+            <div class="stat-item">
+                <h3>89%</h3>
+                <p>Attendance</p>
+            </div>
+            <div class="stat-item">
+                <h3>Field Trip</h3>
+                <p>Upcoming</p>
+            </div>
+        </div>
+
+        <div class="card-actions">
+            <button class="btn primary">View Classroom</button>
+            <button class="btn">Attendance</button>
+        </div>
+    </div>
+
+</div> -->
+
+
+   <!-- ===================== FOOTER ===================== -->
+<footer class="footer">
+    <div class="footer-links">
+        <a href="/Home">Home</a>
+        <a href="/about">About</a>
+    </div>
+
+    <div class="footer-copy">
+        © 2025 Acadomi. All rights reserved.
+    </div>
+</footer>
+
+</body>
+</html>

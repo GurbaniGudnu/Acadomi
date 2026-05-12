@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Acadomi</title>
+    <link rel="icon" type="image/x-icon" href="/images/Logo1.png">
+    <link rel="stylesheet" href="/stylesheets/stylereport.css"> 
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+    <div class="left-section">
+        <div class="logo">
+            <a href="/home"><img src="/images/Logo1.png" class="logoimg"></a>
+            <span>Acadomi</span>
+        </div>
+
+        <ul class="nav-links">
+            <li><a href="/about"><i class="fas fa-circle-info"></i> About Us</a></li>
+        </ul>
+    </div>
+    <div class="right-section">
+        <a href="/logout" class="logout-btn" style="text-decoration: none;color: white;">Logout</a>
+    </div>
+
+</nav>
+
+<!-- HEADER TITLE -->
+<section class="classrooms-header">
+        <h1>Upload <span>Marks</span></h1>
+    </section>
+
+
+<!-- ============================
+     TEACHER — UPLOAD MARKS
+=============================== -->
+<section class="create-classroom">
+    <form id="marksForm" class="event-form">
+
+        <div class="form-group">
+            <label>Select Student</label>
+            <select id="studentSelect" required>
+                <option value="">Loading...</option>
+            </select>
+        </div>
+
+        <div class="form-group floating">
+            <input type="text" id="subject" placeholder=" " required>
+            <label>Subject</label>
+        </div>
+
+        <div class="form-group floating">
+            <input type="number" id="score" min="0" max="100" placeholder=" " required>
+            <label>Score</label>
+        </div>
+
+        <button type="submit" class="btn primary">Submit Marks</button>
+    </form>
+</section>
+
+<script src="/javascripts/report.js"></script>
+
+
+
+<!-- 
+     STUDENT — VIEW MARKS
+
+<% if (userRole === "student") { %>
+
+<section class="upload-marks-box">
+    <h2>Your Marks</h2>
+
+    <% if (marks.length === 0) { %>
+        <p style="color:white;">No marks uploaded yet.</p>
+    <% } else { %>
+
+    <table border="1" cellpadding="10" style="width:100%; color:white; margin-top:20px; border-color:#00c8ff;">
+        <tr style="background:#0b0f1e; color:#00c8ff;">
+            <th>Subject</th>
+            <th>Score</th>
+        </tr>
+
+        <% marks.forEach(m => { %>
+        <tr>
+            <td><%= m.subject %></td>
+            <td><%= m.score %></td>
+        </tr>
+    <% }) %>
+    </table>
+
+    <% } %>
+</section>
+
+<% } %> -->
+
+
+<!-- FILTER BOX (Same Layout)
+<section class="filter-box">
+    <h3 class="filter-title">Filter Reports</h3>
+    <p class="filter-sub">Customize your report parameters</p>
+
+    <div class="filter-grid">
+        <div class="filter-item">
+            <label>REPORT TYPE</label>
+            <select>
+                <option>Class</option>
+                <option>Student</option>
+                <option>Teacher</option>
+            </select>
+        </div>
+
+        <div class="filter-item">
+            <label>SUBJECT</label>
+            <select>
+                <option>All Subjects</option>
+                <option>Math</option>
+                <option>Science</option>
+            </select>
+        </div>
+
+        <div class="filter-item">
+            <label>MONTH</label>
+            <select>
+                <option>December</option>
+                <option>January</option>
+                <option>February</option>
+            </select>
+        </div>
+
+        <div class="filter-item">
+            <label>ACADEMIC YEAR</label>
+            <select>
+                <option>2024-2025</option>
+                <option>2023-2024</option>
+            </select>
+        </div>
+
+        <div class="filter-item">
+            <label>DATE RANGE</label>
+            <input type="date">
+        </div>
+    </div>
+</section>
+
+
+STATS, CHARTS — SAME AS BEFORE 
+<section class="stats-row">
+    <div class="stat-card blue">
+        <div class="stat-icon">👤</div>
+        <p class="label">Overall Attendance</p>
+        <h2>94.2%</h2>
+        <span class="desc">vs last month</span>
+        <span class="tag positive">+2.3%</span>
+    </div>
+
+    <div class="stat-card purple">
+        <div class="stat-icon">📘</div>
+        <p class="label">Average Performance</p>
+        <h2>78.5%</h2>
+        <span class="desc">vs last month</span>
+        <span class="tag positive">+5.1%</span>
+    </div>
+
+    <div class="stat-card yellow">
+        <div class="stat-icon">⚠️</div>
+        <p class="label">Students on Watchlist</p>
+        <h2>23</h2>
+        <span class="desc">reduced from 31</span>
+        <span class="tag negative">-8</span>
+    </div>
+
+    <div class="stat-card green">
+        <div class="stat-icon">🏆</div>
+        <p class="label">Institution Rank</p>
+        <h2>A+</h2>
+        <span class="desc">regional ranking</span>
+        <span class="tag positive">Top 5%</span>
+    </div>
+</section>
+
+ CHARTS (No change) 
+<div class="report-row">
+    <div class="report-box">
+        <div class="report-head">
+            <h3>Attendance Report</h3>
+            <p>Monthly attendance trends vs target</p>
+        </div>
+        <canvas id="attendanceChart"></canvas>
+    </div>
+
+    <div class="report-box">
+        <div class="report-head">
+            <h3>Academic Performance</h3>
+            <p>Subject-wise performance breakdown</p>
+        </div>
+        <canvas id="performanceChart"></canvas>
+    </div>
+</div>
+
+<div class="report-box big-chart">
+    <div class="report-head">
+        <h3>Progress & Trends</h3>
+        <p>Week-to-week growth analysis</p>
+    </div>
+    <canvas id="trendChart"></canvas>
+</div> -->
+
+<!-- FOOTER -->
+<footer class="footer">
+    <div class="footer-links">
+        <a href="/Home">Home</a>
+        <a href="/about">About</a>
+    </div>
+
+    <div class="footer-copy">
+        © 2025 Acadomi. All rights reserved.
+    </div>
+</footer>
+
+<!-- CHART JS (unchanged) -->
+<script>
+document.getElementById("marksForm").addEventListener("submit", async function(e){
+    e.preventDefault();
+
+    const studentId = document.getElementById("studentSelect").value;
+    const subject = document.getElementById("subject").value;
+    const score = document.getElementById("score").value;
+
+    const res = await fetch("/api/marks", {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/json"
+        },
+        body: JSON.stringify({ studentId, subject, score })
+    });
+
+    const data = await res.json();
+
+    if(data.success){
+        // 🔥 redirect to teacher dashboard
+        window.location.href = "/teacher";
+    } else {
+        alert("Error uploading marks");
+    }
+});
+</script>
+
+
+</body>
+</html>

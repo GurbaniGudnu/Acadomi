@@ -1,0 +1,95 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Acadomi</title>
+    <link rel="icon" type="image/x-icon" href="/images/Logo1.png">
+    <link rel="stylesheet" href="/stylesheets/style.css"> 
+</head>
+<body>
+
+    <div class="signup-container">
+        <div class="signup-form-box">
+            <p class="shead">Sign Up</p>
+            
+            <form id="form" method="post" action="/signup">
+                
+                <div class="input-group">
+                    <input type="text" id="name" name="name" required placeholder=" ">
+                    <label for="name">Name</label>
+                </div>
+
+                <div class="input-group">
+                    <input type="email" id="email" name="email" required placeholder=" ">
+                    <label for="email">Email</label>
+                </div>
+
+                <div class="input-group password-group">
+                    <input type="password" id="password" name="password" required placeholder=" ">
+                    <label for="password">Password</label>
+                    <i class="fas fa-eye password-toggle" id="togglePassword"></i>
+                </div>
+
+                <div class="role-selector">
+                <label class="role-label">Select Role</label>
+
+                <div class="role-options">
+                    <input type="radio" id="role-student" name="role" value="student">
+                    <label for="role-student" class="role-btn">Student</label>
+
+                    <input type="radio" id="role-teacher" name="role" value="teacher" checked>
+                    <label for="role-teacher" class="role-btn">Teacher</label>
+
+                    <input type="radio" id="role-admin" name="role" value="admin">
+                    <label for="role-admin" class="role-btn">Admin</label>
+                </div>
+            </div>
+
+            <!-- STUDENT FIELDS (HIDDEN BY DEFAULT) -->
+            <div id="student-fields" style="display: none; margin-top: 10px;">
+
+                <div class="input-group">
+                    <input type="text" id="semester" name="semester" placeholder=" ">
+                    <label for="semester">Semester</label>
+                </div>
+
+                <div class="input-group">
+                    <input type="text" id="department" name="department"  placeholder=" ">
+                    <label for="department">Department</label>
+                </div>
+
+                <div class="input-group">
+                    <input type="text" id="gpa" name="gpa" placeholder=" ">
+                    <label for="gpa">CGPA</label>
+                </div>
+
+            </div>
+
+                <button type="submit" id="fbtn">Signup</button>
+            </form>
+            
+            <p class="formlabel">Already have an account? <a href="/login">Login</a></p>
+        </div>
+    </div>
+
+       <!-- ✅ SCRIPT MUST BE AT THE BOTTOM -->
+   <script>
+function toggleStudentFields() {
+        let selectedRole = document.querySelector('input[name="role"]:checked').value;
+        let fields = document.getElementById("student-fields");
+
+        fields.style.display = (selectedRole === "student") ? "block" : "none";
+    }
+
+    // Hide fields on page load
+    document.addEventListener("DOMContentLoaded", function () {
+        toggleStudentFields();
+
+        // Add event listeners to role buttons
+        document.querySelectorAll('input[name="role"]').forEach(radio => {
+            radio.addEventListener("change", toggleStudentFields);
+        });
+    });
+</script>
+</body>
+</html>

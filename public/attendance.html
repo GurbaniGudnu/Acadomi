@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Acadomi</title>
+    <link rel="icon" type="image/x-icon" href="/images/Logo1.png">
+    <link rel="stylesheet" href="/stylesheets/styleattend.css">
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+    <div class="left-section">
+        <div class="logo">
+           <a href="/home"><img src="/images/Logo1.png" class="logoimg"></a>
+            <span>Acadomi</span>
+        </div>
+
+        <ul class="nav-links">
+            <li><a href="/about"><i class="fas fa-circle-info"></i> About Us</a></li>
+        </ul>
+    </div>
+
+    <div class="right-section">
+        <button class="logout-btn"><a href="/logout" style="color:white;text-decoration:none;">Logout</a></button>
+    </div>
+</nav>
+
+
+
+<!-- HEADER -->
+<section class="attend-header">
+        <h1>Mark <span>Attendance</span></h1>
+        <p>Select class, choose date, and mark each student.</p>
+</section>
+
+
+
+<!-- FILTER CARD -->
+<div class="card">
+    <h3 style="color:#36f6ff;margin-bottom:20px;">Select Class & Subject</h3>
+
+    <form action="/teacher/attendance" method="POST" id="attendanceForm">
+
+    <div class="row">
+        <div class="field">
+            <label>Class</label>
+           <select id="classroomSelect" required></select>
+        </div>
+
+        <div class="field">
+            <label>Date</label>
+            <input type="date" id="dateInput" name="date" required />
+        </div>
+    </div>
+</div>
+
+
+
+<!-- STUDENT TABLE -->
+<div class="attendance-container">
+    <div class="table-wrapper">
+        <table class="attendance-table">
+            <thead>
+                <tr>
+                    <th>ROLL NO</th>
+                    <th>STUDENT NAME</th>
+                    <th>STATUS</th>
+                </tr>
+            </thead>
+
+            <tbody id="studentsTable"></tbody>
+
+
+        </table>
+    </div>
+
+
+    <!-- SIDE PANEL -->
+    <div class="side-panel">
+        <div class="actions">
+            <button type="button" class="btn green" onclick="markAll(true)">Mark All Present</button>
+            <button type="button" class="btn red" onclick="markAll(false)">Mark All Absent</button>
+
+            <button type="submit" class="btn blue">Save Attendance</button>
+        </div>
+    </div>
+
+</div>
+
+</form>
+
+
+
+<!-- FOOTER -->
+<footer class="footer">
+    <div class="footer-links">
+        <a href="/home">Home</a>
+        <a href="/about">About</a>
+    </div>
+
+    <div class="footer-copy">
+        © 2025 Acadomi. All rights reserved.
+    </div>
+</footer>
+
+
+<!-- SCRIPT -->
+<script>
+document.getElementById("attendanceForm")
+.addEventListener("submit", async (e) => {
+
+    e.preventDefault();
+
+    const classroomId = document.getElementById("classroomSelect").value;
+    const date = document.getElementById("dateInput").value;
+
+    const checked = Array.from(
+        document.querySelectorAll("input[type=checkbox]:checked")
+    ).map(cb => cb.value);
+
+    await fetch("/api/teacher/attendance", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+            classroomId,
+            date,
+            status: checked
+        })
+    });
+
+    window.location.href = "/teacher";
+});
+
+</script>
+<script src="/javascripts/attendance.js"></script>
+
+</body>
+</html>

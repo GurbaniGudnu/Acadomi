@@ -1,0 +1,305 @@
+/* ===================== GLOBAL ===================== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Poppins Times New Roman';
+    background: radial-gradient(
+                circle at 30% 20%,
+                rgba(17, 210, 230, 0.23),
+                rgba(5, 13, 28, 0.95) 40%,
+                #01040A 90%
+              ),
+              linear-gradient(
+                180deg,
+                #020813 0%,
+                #000309 100%
+              );
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+    color: #b7d0e0;
+    min-height: 100vh;
+}
+
+/* ---------- NAVBAR ---------- */
+/* ---------- NAVBAR ---------- */
+.navbar{
+    width: 100%;
+    padding: 15px 40px;
+    background: #0b0b0d;
+    color: #fff;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+    position: fixed;
+    top: 0;
+    z-index: 1000;
+    height: 12%;
+}
+
+/* LEFT + RIGHT SECTIONS */
+.left-section{
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.right-section{
+    display: flex;
+    align-items: center;
+    gap: 30px;
+}
+
+/* LOGO */
+.logo{
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.logo span{
+    font-size: 30px;
+    font-weight: bolder;
+    color: #dcdcff;
+}
+
+.logoimg{
+    height: 5rem;
+    width: 7.5rem;
+}
+
+/* NAV LINKS */
+.nav-links{
+    display: flex;
+    gap: 25px;
+    list-style: none;
+}
+
+.nav-links li a{
+    color: #cfcfe4;
+    font-size: 18px;
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 18px;
+    border-radius: 15px;
+    transition: .25s ease;
+}
+
+.nav-links li.active a,
+.nav-links li a:hover{
+    background: rgba(123, 47, 255, 0.2);
+    border: 1px solid #7b2fff;
+    color: #ffffff;
+    box-shadow: 0 0 12px #7b2fff66;
+}
+
+/* LOGOUT BUTTON */
+.logout-btn{
+    padding: 10px 20px;
+    border-radius: 15px;
+    border: 1px solid #7b2fff;
+    background: transparent;
+    color: #fff;
+    font-size: 15px;
+    cursor: pointer;
+    transition: .25s ease;
+}
+
+.logout-btn:hover{
+    background: #7b2fff;
+    box-shadow: 0 0 10px #7b2fff80;
+}
+
+
+/* ===================== CONTAINER ===================== */
+.dashboard {
+    max-width: 1400px;
+    margin: auto;
+    padding: 40px;
+    padding-top: 140px;
+}
+
+/* ===================== HEADINGS ===================== */
+h1 {
+    text-align: center;
+    font-size: 36px;
+    color: #00c8ff;
+    margin-bottom: 10px;
+}
+
+.subtitle {
+    text-align: center;
+    opacity: 0.7;
+    margin-bottom: 40px;
+}
+
+/* ===================== STATS GRID ===================== */
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 30px;
+    margin-bottom: 50px;
+}
+
+.stat-card {
+    background: rgba(0, 40, 80, 0.25);
+    border: 1px solid rgba(0, 200, 255, 0.25);
+    border-radius: 20px;
+    padding: 25px;
+    text-align: center;
+    backdrop-filter: blur(8px);
+    transition: 0.3s ease;
+}
+
+.stat-card h3 {
+    font-size: 16px;
+    font-weight: 500;
+    color: #7cd3ff;
+    margin-bottom: 10px;
+}
+
+.stat-card p {
+    font-size: 30px;
+    font-weight: 600;
+    color: #ffffff;
+}
+
+.stat-card:hover {
+    transform: translateY(-8px);
+    border-color: #00c8ff;
+    box-shadow: 0 0 30px rgba(0, 200, 255, 0.4);
+}
+
+/* ===================== CHARTS GRID =====================
+.charts-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 35px;
+}
+
+/* ===================== CHART CARD ===================== 
+.chart-card {
+    background: rgba(0, 40, 80, 0.25);
+    border: 1px solid rgba(0, 200, 255, 0.25);
+    border-radius: 20px;
+    padding: 30px;
+    backdrop-filter: blur(8px);
+    transition: 0.3s ease;
+}
+
+.chart-card h3 {
+    text-align: center;
+    margin-bottom: 20px;
+    font-weight: 500;
+    color: #00c8ff;
+}
+
+.chart-card:hover {
+    transform: translateY(-8px);
+    border-color: #00c8ff;
+    box-shadow: 0 0 40px rgba(0, 200, 255, 0.4);
+} */
+
+/* ================= CHART GRID ================= */
+.charts-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(420px, 1fr));
+    gap: 30px;
+    margin-top: 40px;
+}
+
+/* ================= CHART CARD ================= */
+.chart-card {
+    background: linear-gradient(180deg, #061a2b, #031422);
+    border-radius: 18px;
+    padding: 26px;
+    box-shadow:
+        0 0 0 1px rgba(0,160,220,0.18),
+        0 14px 40px rgba(0,0,0,0.6);
+}
+
+/* title */
+.chart-card h3 {
+    text-align: center;
+    margin-bottom: 18px;
+    font-weight: 500;
+    color: #4fb6e2;
+    letter-spacing: 0.4px;
+}
+
+
+.chart-card:hover {
+    transform: translateY(-6px);
+}
+
+/* ================= CHART TITLE ================= */
+.chart-card h3 {
+    text-align: center;
+    margin-bottom: 15px;
+    font-weight: 500;
+    color: #6fd3ff;
+    letter-spacing: 0.5px;
+}
+
+/* ================= CANVAS FIX ================= */
+.chart-card canvas {
+    max-width: 100%;
+    max-height: 320px;
+}
+
+/* ===================== FOOTER ===================== */
+/* ===================== FOOTER ===================== */
+.footer {
+    margin-top: 40px;
+    padding: 25px 40px;
+    background: linear-gradient(180deg, #071018, #000000);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-top: 1px solid rgba(0, 255, 255, 0.15);
+    color: white;
+    font-size: 14px;
+}
+
+.footer-links {
+    display: flex;
+    gap: 25px;
+}
+
+.footer-links a {
+    color: white;
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+.footer-links a:hover {
+    color: #00c8ff;
+}
+
+.footer-copy {
+    opacity: 0.8;
+}
+
+/* ===================== RESPONSIVE ===================== */
+@media (max-width: 768px) {
+    .dashboard {
+        padding: 20px;
+    }
+
+    h1 {
+        font-size: 28px;
+    }
+}
+
+@media (max-width: 400px) {
+    .stats-grid,
+    .charts-grid {
+        grid-template-columns: 1fr;
+    }
+}

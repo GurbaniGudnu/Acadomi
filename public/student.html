@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Acadomi</title>
+    <link rel="icon" type="image/x-icon" href="/images/Logo1.png">
+    <link rel="stylesheet" href="/stylesheets/stylestud.css"> 
+</head>
+<body>
+    <nav class="navbar">
+    <div class="left-section">
+        <div class="logo">
+           <a href="/home"><img src="/images/Logo1.png" class="logoimg"></a>
+            <span>Acadomi</span>
+        </div>
+
+        <ul class="nav-links">
+            <li><a href="/about"><i class="fas fa-circle-info"></i> About Us</a></li>
+        </ul>
+    </div>
+    <div class="right-section">
+        <a href="/logout" class="logout-btn" style="text-decoration: none;color: white;">Logout</a>
+    </div>
+</nav>
+    <div class="page-container">
+
+        <!-- TOP WELCOME BOX -->
+        <div class="welcome-box">
+            <h1>Welcome back, <span id="studentName"></span></h1>
+            <p>You're on track with your learning goals. Keep up the great work!</p>
+
+            <div class="tag-row">
+                <span class="tag">Semester: <span id="semester"></span></span>
+                <span class="tag">Department: <span id="department"></span></span>
+                <div class="tag"><a href="/student/timetable" class="chip-btn" style="text-decoration: none;color: white;">View Timetable</a></div>
+
+            </div>
+        </div>
+
+
+        <div class="dashboard">
+
+    <!-- LEFT SECTION – ATTENDANCE -->
+    <div class="card">
+        <h2>Attendance Overview</h2>
+
+        <div class="stats-row">
+            <div class="stat-box">
+                <p class="label">Present</p>
+                <h3 class="present" id="presentCount">0</h3>
+                <p class="small">Out of <span id="totalClasses">0</span></p>
+            </div>
+
+            <div class="stat-box">
+                <p class="label">Absent</p>
+                <h3 class="absent" id="absentCount">0</h3>
+                <p class="small"><span id="absentPercent">0</span>%</p>
+            </div>
+        </div>
+
+      <div class="circle-wrapper">
+    <div class="circle"></div>
+
+    <div class="circle-text">
+        <span id="attendancePercent">0%</span>
+        <p>Attendance</p>
+    </div>
+</div>
+
+        <div class="warning-box" id="warningBox" style="display:none;">
+            <h4>⚠ Low Attendance Warning</h4>
+            <p>
+                Your attendance is below 75%.
+                Attend the next <span id="classesNeeded">0</span> classes.
+            </p>
+        </div>
+    </div>
+
+    <!-- RIGHT SECTION – MARKS -->
+    <div class="card marks">
+        <div class="marks-header">
+            <h2>Marks & Performance</h2>
+            <div class="avg-box">Avg: <span id="avgMarks">0</span>%</div>
+        </div>
+        <div id="marksList"></div>
+
+        <div class="footer-stats">
+            <div>
+                <h4>Highest</h4>
+                <p id="highestMarks">0</p>
+            </div>
+
+            <div>
+                <h4>Average</h4>
+                <p id="averageMarks">0</p>
+            </div>
+
+            <div>
+                <h4>Lowest</h4>
+                <p id="lowestMarks">0</p>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+
+
+    <!-- ================= TODAY'S CLASSES =================
+<div class="card today-classes">
+    <h2>📅 Today’s Classes (<%= todayDay %>)</h2>
+
+    <% if (todaysClasses.length === 0) { %>
+        <p class="no-class">🎉 No classes today</p>
+    <% } else { %>
+        <% todaysClasses.forEach(t => { %>
+            <div class="class-item">
+                <div class="time"><%= t.timeSlot %></div>
+
+                <div class="info">
+                    <h4><%= t.subject %></h4>
+                    <p>📍 Room: <%= t.room %></p>
+                    <p>👨‍🏫 <%= t.teacher %></p>
+                </div>
+            </div>
+        <% }) %>
+    <% } %>
+</div> -->
+
+    <!-- <div class="card view-timetable-card">
+    <h2>📘 Your Timetable</h2>
+    <p>View your complete weekly class schedule</p>
+
+    <a href="/student/timetable" class="btn-primary">
+        View Timetable
+    </a>
+</div> -->
+
+<div class="subjects-section">
+
+    <h2 class="section-title">Your Classroom</h2>
+
+    <div class="subjects-grid" id="classroomsGrid">
+        <!-- JS will inject classroom cards here -->
+    </div>
+
+</div>
+
+
+<div class="alerts-events-container">
+
+    <!-- LEFT: ALERTS & NOTIFICATIONS -->
+    <div class="alerts-section">
+        <h2 class="section-title">Alerts & Notifications</h2>
+
+        <div class="notifications" id="notificationsList">
+            <!-- JS will inject notifications -->
+        </div>
+    </div>
+
+    <!-- RIGHT: UPCOMING EVENTS -->
+    <div class="events-section">
+        <h2 class="events-header">Upcoming Events</h2>
+
+        <div id="eventsList">
+            <!-- JS will inject events -->
+        </div>
+    </div>
+
+</div>
+
+
+    <!-- ===================== FOOTER ===================== -->
+<footer class="footer">
+    <div class="footer-links">
+        <a href="/Home">Home</a>
+        <a href="/about">About</a>
+    </div>
+
+    <div class="footer-copy">
+        © 2025 Acadomi. All rights reserved.
+    </div>
+</footer>
+<script src="/javascripts/student.js"></script>
+</body>
+</html>

@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Acadomi</title>
+    <link rel="icon" href="/images/Logo1.png">
+    <link rel="stylesheet" href="/stylesheets/styleteacher.css">
+</head>
+<body>
+
+<nav class="navbar">
+    <div class="left-section">
+        <div class="logo">
+            <a href="/home"><img src="/images/Logo1.png" class="logoimg"></a>
+            <span>Acadomi</span>
+        </div>
+        <ul class="nav-links">
+            <li><a href="/about">About Us</a></li>
+        </ul>
+    </div>
+    <div class="right-section">
+        <a href="/logout" class="logout-btn">Logout</a>
+    </div>
+</nav>
+
+<section class="header-box">
+    <h1>Welcome, Professor <span id="teacherName"></span></h1>
+    <p>Here's your overview for today.</p>
+
+    <div class="action-buttons">
+        <a href="/classroom" class="btn-card" style="text-decoration: none;">Create Classroom</a>
+        <div class="btn-card"><a href="/report">Upload Marks</a></div>
+        <div class="btn-card"><a href="/teacher/attendance">Take Attendance</a></div>
+        <div class="btn-card"><a href="/teacher/timetable/add">Add Timetable</a></div>
+    </div>
+</section>
+
+<h2 class="section-title">Your Classrooms</h2>
+<p id="noClassrooms" style="color:#aaa;display:none;margin-left:2rem;">
+    No classrooms created yet
+</p>
+
+<div id="classroomsContainer" class="class-container"></div>
+
+
+<section class="grid">
+    <div class="card big">
+        <h2>Attendance Control</h2>
+        <div class="stats-row">
+            <div class="stat">
+                <h3 id="todayRate">0%</h3>
+                <p>Today Rate</p>
+            </div>
+            <div class="stat red">
+                <h3 id="absentToday">0</h3>
+                <p>Absent Today</p>
+            </div>
+            <div class="stat yellow">
+                <h3 id="classesNeedAttention">0</h3>
+                <p>Classes need attention</p>
+            </div>
+        </div>
+        <div class="circle-box">
+    <svg width="160" height="160">
+        <circle cx="80" cy="80" r="70"
+            stroke="#0f2b45"
+            stroke-width="12"
+            fill="none"/>
+
+        <circle id="progressCircle"
+            cx="80" cy="80" r="70"
+            stroke="#36f6ff"
+            stroke-width="12"
+            fill="none"
+            stroke-linecap="round"
+            stroke-dasharray="440"
+            stroke-dashoffset="440"/>
+    </svg>
+
+    <div id="circleText" class="circle-text">0%</div>
+</div>
+
+    </div>
+
+    <div class="card big">
+        <h2>Marks & Evaluation</h2>
+        <div id="marksSection"></div>
+    </div>
+</section>
+<section class="events-section">
+    <div class="events-header">
+    <h2>Upcoming Events</h2>
+
+    <a href="/teacher/event/create" class="btn enroll-btn">
+        + Create Event
+    </a>
+</div>
+
+    <div class="events-grid" id="eventsGrid"></div>
+</section>
+<div class="events-grid" id="eventsGrid"></div>
+
+<footer class="footer">
+    <div class="footer-links">
+        <a href="/home">Home</a>
+        <a href="/about">About</a>
+    </div>
+    <div class="footer-copy">© 2025 Acadomi</div>
+</footer>
+
+<script src="/javascripts/teacher.js"></script>
+
+
+</body>
+</html>

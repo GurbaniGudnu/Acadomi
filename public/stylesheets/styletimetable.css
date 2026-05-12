@@ -1,0 +1,72 @@
+/* REPORT STYLE FORM ONLY */
+
+.report-form {
+    width: 42rem;
+    padding: 2.5rem;
+    margin-top: 2rem;
+    border-radius: 18px;
+    background: linear-gradient(
+        180deg,
+        rgba(5, 25, 45, 0.95),
+        rgba(5, 15, 30, 0.9)
+    );
+    border: 1px solid rgba(0,200,255,0.25);
+    box-shadow: 0 0 30px rgba(0,200,255,0.15);
+}
+
+/* INPUT GROUP */
+.report-form .form-group {
+    position: relative;
+    margin-bottom: 1.6rem;
+}
+
+.report-form input,
+.report-form select {
+    width: 100%;
+    height: 3.2rem;
+    padding: 1.2rem 0.9rem 0.4rem;
+    background: rgba(0, 0, 0, 0.35);
+    border: 1px solid rgba(255,255,255,0.2);
+    border-radius: 8px;
+    color: white;
+    font-size: 0.95rem;
+    outline: none;
+}
+
+/* LABEL */
+.report-form label {
+    position: absolute;
+    top: 0.5rem;
+    left: 0.9rem;
+    font-size: 0.7rem;
+    color: #00c8ff;
+}
+
+/* SELECT ARROW */
+.report-form select {
+    appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg fill='white' viewBox='0 0 20 20'%3E%3Cpath d='M5 7l5 5 5-5'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 0.8rem center;
+    background-size: 14px;
+}
+
+/* BUTTON */
+.primary-btn {
+    width: 100%;
+    margin-top: 1.8rem;
+    padding: 0.9rem;
+    border-radius: 10px;
+    font-size: 1rem;
+    font-weight: 600;
+    background: linear-gradient(90deg, #00c8ff, #0077ff);
+    border: none;
+    color: #000;
+    cursor: pointer;
+    box-shadow: 0 0 20px rgba(0,200,255,0.6);
+}
+
+.primary-btn:hover {
+    transform: translateY(-1px);
+}
+

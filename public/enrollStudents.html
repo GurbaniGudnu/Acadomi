@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Acadomi - Enroll Students</title>
+    <link rel="icon" type="image/x-icon" href="/images/Logo1.png">
+    <link rel="stylesheet" href="/stylesheets/styleclass.css">
+
+</head>
+<body>
+  <!-- ===================== NAVBAR ===================== -->
+<nav class="navbar">
+    <div class="left-section">
+        <div class="logo">
+            <a href="/home">
+                <img src="/images/Logo1.png" class="logoimg">
+            </a>
+            <span>Acadomi</span>
+        </div>
+
+        <ul class="nav-links">
+            <li><a href="/about"><i class="fas fa-circle-info"></i> About Us</a></li>
+        </ul>
+    </div>
+
+    <div class="right-section">
+        <a href="/logout"><button class="logout-btn">Logout</button></a>
+    </div>
+</nav>
+<!-- ===================== HEADER ===================== -->
+<section class="classrooms-header">
+    <h1>Enroll<span> Students </span></h1>
+</section>
+
+<form id="enrollForm">
+
+  <div id="studentsContainer" class="container1">
+    <!-- students yahan JS se aayenge -->
+  </div>
+
+  <div style="text-align:center;margin:2rem;">
+    <button type="submit" class="btn primary">Save Students</button>
+    <a href="teacher.html" class="btn" style="text-decoration: none;">Cancel</a>
+  </div>
+
+</form>
+
+<script src="/javascripts/enrollStudents.js"></script>
+</body>
+</html>

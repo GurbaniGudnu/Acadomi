@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Acadomi</title>
+    <link rel="icon" type="image/x-icon" href="/images/Logo1.png">
+    <link rel="stylesheet" href="/stylesheets/styleclass.css"> 
+</head>
+<body>
+    <nav class="navbar">
+    <div class="left-section">
+        <div class="logo">
+           <a href="/home"><img src="/images/Logo1.png" class="logoimg"></a>
+            <span>Acadomi</span>
+        </div>
+
+        <ul class="nav-links">
+            <li><a href="/about"><i class="fas fa-circle-info"></i> About Us</a></li>
+        </ul>
+    </div>
+
+        <div class="right-section">
+        <a href="/logout" class="logout-btn" style="text-decoration: none;color: white;">Logout</a>
+    </div>
+
+</nav>
+
+    <section class="classrooms-header">
+        <h1>Create <span>Event</span></h1>
+    </section>
+    <section class="create-classroom">
+    <form action="/teacher/event/create" method="POST" class="event-form">
+    
+    <div class="form-group">
+    <label>Select Classroom</label>
+    <select id="classroomSelect" name="classroomId" required>
+  <option value="">Select Classroom</option>
+</select>
+</div>
+
+<div class="form-group floating">
+    <input type="text" name="title" placeholder=" " required>
+    <label>Event Title</label>
+</div>
+
+<div class="form-group">
+    <label>Event Type</label>
+    <select name="type" required>
+        <option value="Exam">Exam</option>
+        <option value="Project">Project</option>
+        <option value="Assignment">Assignment</option>
+    </select>
+</div>
+
+<div class="form-group">
+    <label>Date</label>
+    <input type="date" name="date" required>
+</div>
+
+<div class="form-group">
+    <label>Start Time</label>
+    <input type="time" name="startTime" required>
+</div>
+
+<div class="form-group">
+    <label>End Time</label>
+    <input type="time" name="endTime" required>
+</div>
+
+<div class="form-group floating">
+        <label>Location</label>
+    <input type="text" name="location" placeholder=" ">
+</div>
+
+    <button type="submit" class="btn primary">Create Event</button>
+</form>
+</section>
+<!-- ===================== FOOTER ===================== -->
+<footer class="footer">
+    <div class="footer-links">
+        <a href="/Home">Home</a>
+        <a href="/about">About</a>
+    </div>
+
+    <div class="footer-copy">
+        © 2025 Acadomi. All rights reserved.
+    </div>
+</footer>
+<script>
+fetch("/api/teacher/classrooms")
+  .then(res => res.json())
+  .then(classrooms => {
+    const select = document.getElementById("classroomSelect");
+
+    classrooms.forEach(c => {
+      const option = document.createElement("option");
+      option.value = c._id;
+      option.textContent = `${c.subject} (${c.category || "General"})`;
+      select.appendChild(option);
+    });
+  });
+fetch("/student/events")
+  .then(res => res.json())
+  .then(events => {
+    const box = document.getElementById("events");
+
+    events.forEach(e => {
+      box.innerHTML += `
+        <div class="event-card">
+          <h3>${e.title}</h3>
+          <p>${e.date}</p>
+          <p>${e.startTime} - ${e.endTime}</p>
+        </div>
+      `;
+    });
+  });
+</script>
+</body>
+</html>

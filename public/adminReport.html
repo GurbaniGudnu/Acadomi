@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Admin Report Dashboard</title>
+
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <!-- Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="/stylesheets/styleadminreport.css">
+</head>
+
+<body>
+    <!-- ================= NAVBAR ================= -->
+<nav class="navbar">
+    <div class="left-section">
+        <div class="logo">
+            <a href="/home">
+                <img src="/images/Logo1.png" class="logoimg">
+            </a>
+            <span>Acadomi</span>
+        </div>
+
+        <ul class="nav-links">
+            <li><a href="/about">About Us</a></li>
+        </ul>
+    </div>
+
+    <div class="right-section">
+        <a href="/logout" class="logout-btn" style="text-decoration: none;">Logout</a>
+    </div>
+</nav>
+
+<div class="dashboard">
+
+    <h1>Institution Report Dashboard</h1>
+    <p class="subtitle">Complete overview of your institution</p>
+
+    <!-- Stats Cards -->
+ <div class="stats-grid">
+    <div class="stat-card">
+        <h3>Total Students</h3>
+        <p id="totalStudents">0</p>
+    </div>
+
+    <div class="stat-card">
+        <h3>Total Teachers</h3>
+        <p id="totalTeachers">0</p>
+    </div>
+
+    <div class="stat-card">
+        <h3>Total Classrooms</h3>
+        <p id="totalClassrooms">0</p>
+    </div>
+
+    <div class="stat-card">
+        <h3>Present Today</h3>
+        <p id="presentCount">0</p>
+    </div>
+
+    <div class="stat-card">
+        <h3>Absent Today</h3>
+        <p id="absentCount">0</p>
+    </div>
+</div>
+
+
+    <!-- Charts -->
+   <div class="charts-grid">
+
+    <div class="chart-card">
+        <h3>User Distribution</h3>
+        <canvas id="usersChart"></canvas>
+    </div>
+
+    <div class="chart-card">
+        <h3>Attendance Report</h3>
+        <canvas id="attendanceChart"></canvas>
+    </div>
+
+</div>
+
+
+</div>
+<!-- ================= FOOTER ================= -->
+<footer class="footer">
+    <div class="footer-links">
+        <a href="/home">Home</a>
+        <a href="/about">About</a>
+    </div>
+    <p>© 2025 Acadomi. All rights reserved.</p>
+</footer>
+
+<script src="/javascripts/adminReport.js"></script>
+
+</body>
+</html>
