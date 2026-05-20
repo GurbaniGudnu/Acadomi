@@ -123,8 +123,3 @@ node app.js
 **Gurbani Gudnu**  
 TYBScIT Final Year Project
 
----
-
-## 📄 License
-
-This project is developed for educational purposes.
