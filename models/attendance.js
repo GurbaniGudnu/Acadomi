@@ -7,7 +7,7 @@ const attendanceSchema = new mongoose.Schema({
         required: true 
     },
 
-    teacherId: {                     // 🔥 ADD THIS
+    teacherId: {                     
         type: mongoose.Schema.Types.ObjectId,
         ref: "User",
         required: true
