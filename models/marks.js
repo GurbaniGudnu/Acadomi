@@ -6,7 +6,7 @@ const marksSchema = new mongoose.Schema({
         ref: 'User' 
     },
 
-    teacherId: {                // 🔥 ADD THIS
+    teacherId: {                
         type: mongoose.Schema.Types.ObjectId,
         ref: 'User'
     },
